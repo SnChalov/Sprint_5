@@ -56,7 +56,7 @@ Sprint_5/
 
 pip install -r requirements.txt
 
-### Запустить все тесты:
+### Запустить все тесты командой:
 
 python -m pytest -v
 
