@@ -6,13 +6,13 @@ from selenium.webdriver.common.by import By
 # Поле «Имя»
 NAME_INPUT = (
     By.XPATH,
-    "(//input[@name='name'])[1]"
+    "//label[text()='Имя']/following-sibling::input"
 )
 
 # Поле «Email»
 EMAIL_INPUT = (
     By.XPATH,
-    "(//input[@name='name'])[2]"
+    "//label[text()='Email']/following-sibling::input"
 )
 
 # Поле «Пароль»
@@ -50,13 +50,13 @@ LOGIN_BUTTON = (
 # Поле Email на странице авторизации
 LOGIN_EMAIL_INPUT = (
     By.XPATH,
-    "//label[text()='Email']/following::input[1]"
-) 
+    "//label[text()='Email']/following-sibling::input"
+)
 
 # Поле Пароль на странице авторизации
 LOGIN_PASSWORD_INPUT = (
     By.XPATH,
-    "//label[text()='Пароль']/following::input[1]"
+    "//label[text()='Пароль']/following-sibling::input"
 )
 
 # Кнопка «Войти в аккаунт» на главной

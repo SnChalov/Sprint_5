@@ -11,86 +11,88 @@ from locators import (
 )
 
 
-def test_login_via_personal_account(driver, registered_user):
-    email, password = registered_user
+class TestLogin:
 
-    driver.get("https://stellarburgers.education-services.ru/")
+    def test_login_via_personal_account(self, driver, registered_user):
+        email, password = registered_user
 
-    driver.find_element(*PERSONAL_ACCOUNT_BUTTON).click()
+        driver.get("https://stellarburgers.education-services.ru/")
 
-    WebDriverWait(driver, 10).until(
-        EC.url_contains("/login")
-    )
+        driver.find_element(*PERSONAL_ACCOUNT_BUTTON).click()
 
-    driver.find_element(*LOGIN_EMAIL_INPUT).send_keys(email)
-    driver.find_element(*LOGIN_PASSWORD_INPUT).send_keys(password)
-    driver.find_element(*LOGIN_BUTTON).click()
+        WebDriverWait(driver, 10).until(
+            EC.url_contains("/login")
+        )
 
-    WebDriverWait(driver, 10).until(
-        EC.url_to_be("https://stellarburgers.education-services.ru/")
-    )
+        driver.find_element(*LOGIN_EMAIL_INPUT).send_keys(email)
+        driver.find_element(*LOGIN_PASSWORD_INPUT).send_keys(password)
+        driver.find_element(*LOGIN_BUTTON).click()
 
-    assert driver.current_url == "https://stellarburgers.education-services.ru/"
-    
-def test_login_via_login_account_button(driver, registered_user):
-    email, password = registered_user
+        WebDriverWait(driver, 10).until(
+            EC.url_to_be("https://stellarburgers.education-services.ru/")
+        )
 
-    driver.get("https://stellarburgers.education-services.ru/")
+        assert driver.current_url == "https://stellarburgers.education-services.ru/"
+        
+    def test_login_via_login_account_button(self, driver, registered_user):
+        email, password = registered_user
 
-    driver.find_element(*LOGIN_ACCOUNT_BUTTON).click()
+        driver.get("https://stellarburgers.education-services.ru/")
 
-    WebDriverWait(driver, 10).until(
-        EC.url_contains("/login")
-    )
+        driver.find_element(*LOGIN_ACCOUNT_BUTTON).click()
 
-    driver.find_element(*LOGIN_EMAIL_INPUT).send_keys(email)
-    driver.find_element(*LOGIN_PASSWORD_INPUT).send_keys(password)
-    driver.find_element(*LOGIN_BUTTON).click()
+        WebDriverWait(driver, 10).until(
+            EC.url_contains("/login")
+        )
 
-    WebDriverWait(driver, 10).until(
-        EC.url_to_be("https://stellarburgers.education-services.ru/")
-    )
+        driver.find_element(*LOGIN_EMAIL_INPUT).send_keys(email)
+        driver.find_element(*LOGIN_PASSWORD_INPUT).send_keys(password)
+        driver.find_element(*LOGIN_BUTTON).click()
 
-    assert driver.current_url == "https://stellarburgers.education-services.ru/"
+        WebDriverWait(driver, 10).until(
+            EC.url_to_be("https://stellarburgers.education-services.ru/")
+        )
 
-def test_login_via_registration_form(driver, registered_user):
-    email, password = registered_user
+        assert driver.current_url == "https://stellarburgers.education-services.ru/"
 
-    driver.get("https://stellarburgers.education-services.ru/register")
+    def test_login_via_registration_form(self, driver, registered_user):
+        email, password = registered_user
 
-    driver.find_element(*AUTH_LOGIN_LINK).click()
+        driver.get("https://stellarburgers.education-services.ru/register")
 
-    WebDriverWait(driver, 10).until(
-        EC.url_contains("/login")
-    )
+        driver.find_element(*AUTH_LOGIN_LINK).click()
 
-    driver.find_element(*LOGIN_EMAIL_INPUT).send_keys(email)
-    driver.find_element(*LOGIN_PASSWORD_INPUT).send_keys(password)
-    driver.find_element(*LOGIN_BUTTON).click()
+        WebDriverWait(driver, 10).until(
+            EC.url_contains("/login")
+        )
 
-    WebDriverWait(driver, 10).until(
-        EC.url_to_be("https://stellarburgers.education-services.ru/")
-    )
+        driver.find_element(*LOGIN_EMAIL_INPUT).send_keys(email)
+        driver.find_element(*LOGIN_PASSWORD_INPUT).send_keys(password)
+        driver.find_element(*LOGIN_BUTTON).click()
 
-    assert driver.current_url == "https://stellarburgers.education-services.ru/"
+        WebDriverWait(driver, 10).until(
+            EC.url_to_be("https://stellarburgers.education-services.ru/")
+        )
 
-def test_login_via_password_recovery(driver, registered_user):
-    email, password = registered_user
+        assert driver.current_url == "https://stellarburgers.education-services.ru/"
 
-    driver.get("https://stellarburgers.education-services.ru/forgot-password")
+    def test_login_via_password_recovery(self, driver, registered_user):
+        email, password = registered_user
 
-    driver.find_element(*AUTH_LOGIN_LINK).click()
+        driver.get("https://stellarburgers.education-services.ru/forgot-password")
 
-    WebDriverWait(driver, 10).until(
-        EC.url_contains("/login")
-    )
+        driver.find_element(*AUTH_LOGIN_LINK).click()
 
-    driver.find_element(*LOGIN_EMAIL_INPUT).send_keys(email)
-    driver.find_element(*LOGIN_PASSWORD_INPUT).send_keys(password)
-    driver.find_element(*LOGIN_BUTTON).click()
+        WebDriverWait(driver, 10).until(
+            EC.url_contains("/login")
+        )
 
-    WebDriverWait(driver, 10).until(
-        EC.url_to_be("https://stellarburgers.education-services.ru/")
-    )
+        driver.find_element(*LOGIN_EMAIL_INPUT).send_keys(email)
+        driver.find_element(*LOGIN_PASSWORD_INPUT).send_keys(password)
+        driver.find_element(*LOGIN_BUTTON).click()
 
-    assert driver.current_url == "https://stellarburgers.education-services.ru/"
+        WebDriverWait(driver, 10).until(
+            EC.url_to_be("https://stellarburgers.education-services.ru/")
+        )
+
+        assert driver.current_url == "https://stellarburgers.education-services.ru/"

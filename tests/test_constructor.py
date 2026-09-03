@@ -14,44 +14,45 @@ from locators import (
 BASE_URL = "https://stellarburgers.education-services.ru/"
 
 
-def test_constructor_buns(driver):
-    driver.get(BASE_URL)
+class TestConstructor:
 
-    driver.find_element(*SAUCES_TAB).click()
+    def test_constructor_buns(self, driver):
+        driver.get(BASE_URL)
 
-    WebDriverWait(driver, 10).until(
-        EC.visibility_of_element_located(SAUCES_TAB_ACTIVE)
-    )
+        driver.find_element(*SAUCES_TAB).click()
 
-    driver.find_element(*BUNS_TAB).click()
+        WebDriverWait(driver, 10).until(
+            EC.visibility_of_element_located(SAUCES_TAB_ACTIVE)
+        )
 
-    WebDriverWait(driver, 10).until(
-        EC.visibility_of_element_located(BUNS_TAB_ACTIVE)
-    )
+        driver.find_element(*BUNS_TAB).click()
 
-    assert driver.find_element(*BUNS_TAB_ACTIVE).is_displayed()
+        WebDriverWait(driver, 10).until(
+            EC.visibility_of_element_located(BUNS_TAB_ACTIVE)
+        )
 
-
-def test_constructor_sauces(driver):
-    driver.get(BASE_URL)
-
-    driver.find_element(*SAUCES_TAB).click()
-
-    WebDriverWait(driver, 10).until(
-        EC.visibility_of_element_located(SAUCES_TAB_ACTIVE)
-    )
-
-    assert driver.find_element(*SAUCES_TAB_ACTIVE).is_displayed()
+        assert driver.find_element(*BUNS_TAB_ACTIVE).is_displayed()
 
 
-def test_constructor_fillings(driver):
-    driver.get(BASE_URL)
+    def test_constructor_sauces(self, driver):
+        driver.get(BASE_URL)
 
-    driver.find_element(*FILLINGS_TAB).click()
+        driver.find_element(*SAUCES_TAB).click()
 
-    WebDriverWait(driver, 10).until(
-        EC.visibility_of_element_located(FILLINGS_TAB_ACTIVE)
-    )
+        WebDriverWait(driver, 10).until(
+            EC.visibility_of_element_located(SAUCES_TAB_ACTIVE)
+        )
 
-    assert driver.find_element(*FILLINGS_TAB_ACTIVE).is_displayed()
-    
+        assert driver.find_element(*SAUCES_TAB_ACTIVE).is_displayed()
+
+
+    def test_constructor_fillings(self, driver):
+        driver.get(BASE_URL)
+
+        driver.find_element(*FILLINGS_TAB).click()
+
+        WebDriverWait(driver, 10).until(
+            EC.visibility_of_element_located(FILLINGS_TAB_ACTIVE)
+        )
+
+        assert driver.find_element(*FILLINGS_TAB_ACTIVE).is_displayed()
